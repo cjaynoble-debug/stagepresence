@@ -199,7 +199,7 @@ nav a#nav-review{display:none}nav a#nav-review.show{display:inline-flex;align-it
 </section>
 
 <style>
-form[hidden]{display:none!important}
+form[hidden]{display:none!important}#s-pic-wrap[hidden]{display:none!important}
 .comm[hidden]{display:none}.comm{margin-bottom:clamp(36px,5vw,56px)}
 .comm .vh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .comm-add{background:var(--navy);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 18px;box-shadow:0 4px 0 var(--or)}
@@ -255,7 +255,7 @@ form button{grid-column:1/-1;justify-self:start;background:var(--grad);color:var
 <label>Province (South Africa only)<select id="s-prov"></select></label>
 <label class="full">Link to a post, page or tickets<small>Instagram, Facebook, Quicket…</small><input id="s-link" type="url" placeholder="https://" maxlength="300"></label>
 <label class="full">Short description<textarea id="s-desc" rows="4" maxlength="1500"></textarea></label>
-<label class="full">Picture (poster or photo, optional)<input type="file" id="s-pic" accept="image/*"><small>JPG or PNG. We shrink it before sending.</small><img id="s-prev" class="s-prev" alt="" hidden></label>
+<label class="full" id="s-pic-wrap">Picture (poster or photo, optional)<input type="file" id="s-pic" accept="image/*"><small>JPG or PNG. We shrink it before sending.</small><img id="s-prev" class="s-prev" alt="" hidden></label>
 <label class="chk full"><input type="checkbox" id="s-fam"> Family-friendly</label>
 <label>Your name or business<input id="s-contact" maxlength="160" placeholder="Name · @instagram or number"></label>
 <label>Email address<input id="s-email" type="email" required maxlength="160" autocomplete="email" placeholder="you@example.com"><small>Only Stage Presence sees this. We use it if we have a question about your listing.</small></label>
@@ -528,6 +528,9 @@ $("s-pic").addEventListener("change",()=>{const f=$("s-pic").files[0];picData=""
     $("s-prev").src=picData;$("s-prev").hidden=false;URL.revokeObjectURL(u)};im.src=u});
 const picOk=v=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v||"")||/^https:\/\//.test(v||"")||/^pics\/[A-Za-z0-9_-]+\.jpg$/.test(v||"");
 function clearPic(){picData="";$("s-prev").hidden=true;$("s-prev").removeAttribute("src")}
+const W3F_KEY="c5b03387-6c2f-49c8-8f4d-1e28fbdd628f",onClaude=/claude/.test(location.hostname),onNetlify=/netlify\.app$/.test(location.hostname),useW3F=!onClaude&&!onNetlify;
+async function w3f(data){const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:W3F_KEY,from_name:"Stage Presence website",botcheck:false,...data})});const j=await r.json().catch(()=>({}));return r.ok&&j.success!==false}
+if(useW3F){const w=document.getElementById("s-pic-wrap");if(w)w.hidden=true;const l=document.querySelector("#s-link")?.closest("label");if(l&&l.querySelector("small"))l.querySelector("small").textContent="Instagram, Facebook, Quicket… or a link to your poster"}
 const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v||"");
 (()=>{const pop=$("pop"),K="sp-pop";let last=null;
   const seen=()=>{try{return localStorage.getItem(K)}catch(e){return null}},mark=v=>{try{localStorage.setItem(K,v)}catch(e){}};
@@ -542,7 +545,8 @@ const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v||"");
     if(!okMail(em)){s.textContent="Please check your email address.";return}
     s.textContent="Sending…";let ok=false;
     try{if(db){const u=await window.claude.use("user"),id=u&&await u.id();if(id){await db.doc("subscribers/"+id).set({email:em,joined:new Date().toISOString()});ok=true}}
-      else if(!/claude/.test(location.hostname)){const fd=new FormData();fd.append("form-name","newsletter");fd.append("email",em);ok=(await fetch("/",{method:"POST",body:fd})).ok}}catch(e){}
+      else if(useW3F){ok=await w3f({subject:"New newsletter sign-up: "+em,email:em,form:"Newsletter pop-up"})}
+      else if(!onClaude){const fd=new FormData();fd.append("form-name","newsletter");fd.append("email",em);ok=(await fetch("/",{method:"POST",body:fd})).ok}}catch(e){}
     if(ok){mark("joined");s.textContent="You're in! Look out for the weekly list.";$("pop-f").reset();setTimeout(()=>{pop.hidden=true},2200)}
     else s.textContent="We couldn't sign you up just now. Please try again later."});
 })();
@@ -558,7 +562,11 @@ $("sub").addEventListener("submit",async ev=>{
   if(!o.title||!o.start||!o.venue||!o.city||!o.email){$("s-out").innerHTML=`<div class="note">Please fill in the event name, start date, venue, city and your email.</div>`;return}
   if(!okMail(o.email)){$("s-out").innerHTML=`<div class="note">That email address doesn't look right.</div>`;return}
   if(o.link&&!/^https:\/\//.test(o.link)){$("s-out").innerHTML=`<div class="note">The link needs to start with https://</div>`;return}
-  if(!db&&!/claude/.test(location.hostname)){
+  if(!db&&useW3F){
+    try{const ok=await w3f({subject:"New event for review: "+o.title,email:o.email,form:"Add an event","Event name":o.title,Type:TYPES[o.type]||o.type,Repeats:o.rep,"Start date":o.start,"End date":o.end||"-",Times:o.time||"-",Entry:o.price||"-",Venue:o.venue,Area:o.area||"-",City:o.city,Province:o.prov,Link:o.link||"-","Family-friendly":o.fam?"yes":"no",Description:o.desc||"-","Name or business":o.contact||"-"});
+      if(ok){$("s-out").innerHTML=`<div class="note"><b>Thanks, it's in.</b> Stage Presence will check it and add it to the listings.</div>`;$("sub").reset();clearPic();return}}catch(e){}
+    fallback(o,"We couldn't send it from here.");return}
+  if(!db&&!onClaude){
     try{const fd=new FormData();Object.entries({"form-name":"add-event",...o,fam:o.fam?"yes":"no"}).forEach(([k,v])=>fd.append(k,v));
       if(picData){const b=await (await fetch(picData)).blob();fd.append("picture",b,"picture.jpg")}
       const r=await fetch("/",{method:"POST",body:fd});

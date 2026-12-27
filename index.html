@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage Presence: What&#39;s on in South Africa</title>
+<meta name="claude:search" content="A Stage Presence guide to markets, thrift markets, live music and festivals across South Africa. Filter by province, city, type and date, browse markets by city, see big events coming up to February 2028, and submit an event for review. Navy, orange and yellow design with a market photo, like a city events listings site or a what's-on guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light!important;--bg:#FFF8EF;--bg2:#fff;--line:rgba(11,22,64,.13);--ink:#0B1640;--mute:rgba(11,22,64,.7);--navy:#0B1640;--ort:#B8520A;--or:#F07A1F;--ye:#F5C33B;--cy:#3EC1EA;--grad:linear-gradient(90deg,#F07A1F,#F5C33B)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:.5px}
+a{color:var(--ort)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(20px,4vw,40px)}
+button,select,input,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media(max-width:720px){
+header .wrap{flex-wrap:wrap;gap:6px 12px;min-height:0;padding-top:10px;padding-bottom:8px}
+header img{height:34px}
+header nav{order:3;flex:1 1 100%;margin:0 -20px;padding:0 20px 2px;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+header nav::-webkit-scrollbar{display:none}
+nav a{font-size:14px;padding:5px 10px;flex:none}
+nav a.nav-cta{position:absolute;right:20px;top:10px;margin:0;padding:5px 12px 5px 8px;font-size:14px}
+header .wrap{position:relative}
+.day{flex-wrap:wrap;gap:2px 10px}
+.day b{white-space:nowrap;font-size:24px}
+.ccard .cimg{aspect-ratio:1/1}
+.comm-list{grid-auto-flow:column;grid-auto-columns:82%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -20px;padding-inline:20px}.comm-list:has(>:only-child){grid-auto-columns:100%}
+.comm-list>*{scroll-snap-align:start}
+.card .acts{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+header img{height:40px;width:auto;display:block}
+nav{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav a.on{background:var(--grad);color:var(--navy)}
+nav a.nav-cta{display:inline-flex;align-items:center;gap:7px;margin-left:6px;background:var(--navy);color:#fff;padding:6px 14px 6px 10px;border-radius:999px;box-shadow:0 4px 0 var(--or);transition:transform .15s,box-shadow .15s,background .15s}
+nav a.nav-cta svg{background:var(--ye);color:var(--navy);border-radius:50%;padding:2px;width:20px;height:20px;transition:transform .25s}
+nav a.nav-cta:hover,nav a.nav-cta:focus-visible{transform:translateY(-2px);box-shadow:0 6px 0 var(--or);background:#16245c}
+nav a.nav-cta:hover svg{transform:rotate(90deg)}
+nav a.nav-cta:active{transform:translateY(2px);box-shadow:0 1px 0 var(--or)}
+nav a.nav-cta.on{background:var(--navy);color:#fff}
+nav a#nav-review{display:none}nav a#nav-review.show{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--navy)}
+</style>
+<header><div class="wrap">
+<a href="#explore" aria-label="Stage Presence home"><img src="logo.svg" alt="Stage Presence"></a>
+<nav aria-label="Sections">
+<a href="#markets" data-v="markets">Markets</a>
+<a href="#big" data-v="big">Live events</a>
+<a href="#explore" data-v="explore">What's on</a>
+<a href="#submit" data-v="submit" class="nav-cta"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Add an event</a>
+<a href="#review" data-v="review" id="nav-review">Review <span id="rev-n"></span></a>
+</nav>
+</div></header>
+
+<style>
+.hero{padding-block:clamp(28px,5vw,56px) clamp(36px,5vw,64px);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero .txt{display:flex;flex-direction:column;gap:22px}
+.hero h1{font-size:clamp(44px,6vw,76px)}
+.hero h1 span{background:var(--grad);color:var(--navy);padding:2px 12px 0;display:inline-block;margin-top:6px}
+.hero p{margin:0;color:var(--mute);font-size:18px;max-width:32em}
+.quick{display:flex;flex-wrap:wrap;gap:10px}
+.quick button{background:transparent;border:2px solid var(--or);color:var(--ink);border-radius:999px;padding:9px 18px;min-height:46px;font-weight:700;cursor:pointer}
+.quick button:hover{background:var(--or);color:var(--navy)}
+.stamp{font-size:14px;color:var(--mute)}
+.mosaic{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(320px,38vw,480px)}
+.mosaic div{border-radius:18px;background:center/cover no-repeat}
+.mosaic .vid{position:relative;overflow:hidden}.mosaic .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mosaic .live{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;background:rgba(11,22,64,.85);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}.mosaic .live i{width:8px;height:8px;border-radius:50%;background:var(--or);animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.mosaic .live i{animation:none}}
+.mosaic div:first-child{grid-row:1/3}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.mosaic{order:-1;height:300px}}
+@media(max-width:480px){.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr;height:340px}.mosaic div:first-child{grid-row:auto;grid-column:1/3}}
+</style>
+<section class="hero"><div class="wrap">
+<div class="txt">
+<h1>What's on in<br><span>South Africa</span></h1>
+<p>Markets, thrift fairs, live music and festivals from Cape Town to Durban. Every listing links to the original post or page, so check it before you go.</p>
+<div class="quick" role="group" aria-label="Quick picks">
+<button data-q="weekend">This weekend</button>
+<button data-q="week">Next 7 days</button>
+<button data-q="family">Family-friendly</button>
+<button data-q="music">Live events</button>
+</div>
+<div class="stamp" id="stamp">Loading listings…</div>
+</div>
+<div class="mosaic" role="img" aria-label="Photos from local markets: a short video of a busy street market at sunset, a shopper holding up a shirt at a Bree Street clothing rail, and an art stall">
+<div class="vid" style="background-image:url(hero-poster.jpg)"><video id="hero-vid" src="hero.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><span class="live"><i></i>Live from the markets</span></div><div style="background-image:url(bree-thrift.jpg)"></div><div style="background-image:url(h3.jpg)"></div>
+</div>
+</div></section>
+<script>(()=>{const v=document.getElementById("hero-vid");if(!v)return;const c=navigator.connection||{};if(matchMedia("(min-width:900px)").matches&&!c.saveData&&!/(^|-)2g$/.test(c.effectiveType||"")){v.src="hero-hd.mp4";v.play&&v.play().catch(()=>{})}})()</script>
+
+<style>
+.view{display:none;padding-block:clamp(36px,5vw,56px) clamp(48px,6vw,80px)}.view.on{display:block}
+.banner{height:clamp(160px,22vw,260px);border-radius:20px;background:center/cover no-repeat;margin-bottom:28px;position:relative;overflow:hidden}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,22,64,.55),rgba(11,22,64,0) 60%)}
+.vh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.vh h2{font-size:clamp(32px,4.5vw,48px)}
+.vh p{margin:10px 0 0;color:var(--mute);max-width:44em}
+.filters{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:16px 14px;align-items:end;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,24px);margin-bottom:28px}
+@media(max-width:900px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.filters{grid-template-columns:1fr}}
+.filters label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}
+.filters select,.filters input,form input,form select,form textarea{background:#fff;color:var(--ink);border:1px solid rgba(11,22,64,.28);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;padding-top:14px;border-top:1px solid var(--line)}
+.filters .chk{grid-column:1/-1;margin-top:-4px}
+.chips button{border:1px solid rgba(11,22,64,.3);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700;cursor:pointer;font-size:14px}
+.citybar{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:18px;scrollbar-width:thin}
+.citybar button{flex:none;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--or);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:46px;font-weight:700;cursor:pointer;white-space:nowrap}
+.citybar button small{font-weight:700;font-size:13px;color:var(--mute)}
+.citybar button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:var(--navy)}
+.citybar button[aria-pressed=true] small{color:var(--navy)}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chk{flex-direction:row!important;align-items:center;gap:10px!important;color:var(--ink)!important;font-size:15px!important}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--or)}
+.count{color:var(--mute);margin:0 0 8px;font-size:15px}
+.day{margin:36px 0 16px;display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--line);padding-bottom:8px}
+.day b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;color:var(--ort);text-transform:uppercase}
+.day span{color:var(--mute);font-size:14px}
+.day .hol{font-style:normal;font-weight:700;color:var(--ort)}
+.ig{background:var(--grad);color:var(--navy)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-family:Inter,sans-serif;text-transform:none;font-weight:800;font-size:19px;line-height:1.25;letter-spacing:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;font-weight:800;letter-spacing:.6px;padding:3px 9px;border-radius:5px;color:var(--navy);text-transform:uppercase}
+.t-market{background:var(--cy)}.t-thrift{background:var(--or)}.t-music{background:var(--ye)}.t-dance{background:var(--or)}.t-festival{background:#DDE3F5}.t-food{background:var(--cy)}.t-family{background:var(--ye)}
+.warn{background:transparent;color:#8A5A00;border:1px solid #D9A21C}
+.fam{background:transparent;color:var(--ink);border:1px solid rgba(11,22,64,.35)}
+.meta{color:var(--mute);font-size:15px;margin:0}
+.meta b{color:var(--ink);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.acts a{font-size:14px;font-weight:700;text-decoration:none;border-radius:8px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center}
+.src{background:var(--navy);color:#fff}
+.acts a{gap:6px}
+.ico{flex:none;vertical-align:-4px}
+.acts .fb{background:var(--navy);color:#fff}
+.acts .web{border:1px solid rgba(11,22,64,.3);color:var(--ink)}
+.wa{border:1px solid rgba(11,22,64,.3);color:var(--ink)}
+.more{display:block;margin:26px auto 0;background:var(--grad);color:var(--navy);border:0;border-radius:10px;padding:12px 22px;min-height:48px;font-weight:800;cursor:pointer}
+.empty{background:var(--bg2);border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--mute)}
+</style>
+<main>
+<section class="view wrap" id="v-explore" aria-labelledby="h-explore">
+<div class="comm" id="comm" hidden><div class="vh"><div><h2 id="h-comm">From the community</h2></div><a class="comm-add" href="#submit">Add yours</a></div><div class="comm-list" id="comm-list"></div></div>
+<div class="vh"><div><h2 id="h-explore">What's on</h2><p>Pick a place and a time. Markets, gigs and festivals show up together, day by day.</p></div></div>
+<div class="citybar" id="citybar" role="group" aria-label="Choose a city"></div>
+<div class="filters">
+<label>Search<input id="f-q" type="search" placeholder="Market, artist, suburb…" autocomplete="off"></label>
+<label>Province<select id="f-prov"></select></label>
+<label>City or town<select id="f-city"></select></label>
+<label>When<select id="f-when"></select></label>
+<label class="chk"><input type="checkbox" id="f-fam"> Family-friendly only</label>
+<div class="chips" id="f-type" role="group" aria-label="Type"></div>
+</div>
+<p class="count" id="count"></p>
+<div id="agenda"></div>
+<button class="more" id="more" hidden>Show more dates</button>
+</section>
+
+<style>
+.clist{display:flex;flex-direction:column;gap:8px}
+.clist button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);color:inherit;border-radius:12px;padding:12px 16px;min-height:48px;cursor:pointer;font-weight:700}
+.clist button:hover{border-color:var(--or)}
+.clist small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.clist b{background:var(--grad);color:#0B1640;border-radius:999px;padding:2px 10px;font-size:14px;flex:none}
+</style>
+<section class="view wrap" id="v-markets" aria-labelledby="h-markets">
+<div class="banner" style="background-image:url(b-markets.jpg)" role="img" aria-label="Shoppers browsing stalls inside a market tent"></div>
+<div class="vh"><div><h2 id="h-markets">Markets</h2><p>Every market, grouped by city. Holiday hours change, so check their page before you go.</p></div>
+<select id="m-prov" aria-label="Province" style="background:#fff;color:var(--ink);border:1px solid rgba(11,22,64,.28);border-radius:10px;padding:10px 14px;min-height:46px;min-width:200px"></select></div>
+<div id="mlist"></div>
+</section>
+
+<style>
+.tl{display:flex;flex-direction:column;gap:8px}
+.mo{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.mo>b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;color:var(--ort);text-transform:uppercase;line-height:1.1}
+.mo ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.mo li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.mo li strong{font-size:17px}
+.mo li em{font-style:normal;color:var(--mute);font-size:15px}
+@media(max-width:600px){.mo{grid-template-columns:1fr;gap:8px}}
+</style>
+<section class="view wrap" id="v-big" aria-labelledby="h-big">
+<div class="banner" style="background-image:url(b-big.jpg)" role="img" aria-label="Families picnicking under the trees at an outdoor event"></div>
+<div class="vh"><div><h2 id="h-big">Live events to Feb 2028</h2><p>Concerts, festivals and dance competitions by month. Those marked "dates TBC" happen every year, but this year's dates aren't announced yet.</p></div></div>
+<div class="tl" id="tl"></div>
+</section>
+
+<style>
+form[hidden]{display:none!important}
+.comm[hidden]{display:none}.comm{margin-bottom:clamp(36px,5vw,56px)}
+.comm .vh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.comm-add{background:var(--navy);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 18px;box-shadow:0 4px 0 var(--or)}
+.comm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.ccard{background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ccard .cimg{aspect-ratio:4/5;background:linear-gradient(135deg,#0B1640 0 55%,#F07A1F 55% 78%,#F5C33B 78%);position:relative}
+.ccard .cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ccard .cdate{position:absolute;left:12px;top:12px;background:var(--ye);color:var(--navy);font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;z-index:1}
+.ccard .ctxt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.ccard h3{margin:0;font-size:22px}.ccard p{margin:0;color:var(--mute);font-size:14px}
+.ccard .acts{margin-top:6px}
+.s-prev{margin-top:8px;max-width:220px;max-height:220px;border-radius:12px;object-fit:cover}.s-prev[hidden]{display:none}
+.card .pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:12px;background:var(--bg)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;align-items:end;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);max-width:880px}
+form label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+form .full{grid-column:1/-1}
+form small{color:var(--mute);font-weight:500}
+form button{grid-column:1/-1;justify-self:start;background:var(--grad);color:var(--navy);border:0;border-radius:10px;padding:12px 22px;min-height:48px;font-weight:800;cursor:pointer}
+.pop{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(11,22,64,.55)}.pop[hidden]{display:none}
+.pop-card{position:relative;width:min(420px,100%);background:var(--bg);border-radius:18px;padding:30px 26px 22px;box-shadow:0 8px 0 var(--or),0 20px 50px rgba(0,0,0,.3);border-top:8px solid var(--ye)}
+.pop-x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:transparent;font-size:28px;line-height:1;color:var(--ink);cursor:pointer}
+.pop-k{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ort)}
+.pop-card h2{margin:0 0 8px;font-size:30px;line-height:1.05;text-transform:uppercase;color:var(--navy)}
+.pop-p{margin:0 0 16px;color:var(--mute)}
+#pop-f{display:flex;flex-direction:column;gap:10px;background:none;border:0;padding:0;margin:0;box-shadow:none;max-width:none}
+#pop-f input{width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;border:2px solid var(--navy);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+#pop-f button{justify-self:stretch;width:100%;background:var(--navy);color:#fff;border:0;border-radius:999px;min-height:48px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 4px 0 var(--or)}
+.pop-s{margin:10px 0 0;font-weight:700;min-height:1em}.pop-s:empty{display:none}
+.pop-fine{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ft-join{display:inline-flex;align-items:center;min-height:44px;margin:0 0 12px;background:var(--ye);color:var(--navy);border:0;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer}
+.note{max-width:860px;margin:16px 0 0;padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
+.note pre{white-space:pre-wrap;background:var(--bg);padding:12px;border-radius:8px;font-size:14px}
+.note button{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 14px;min-height:44px;font-weight:800;cursor:pointer}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+</style>
+<section class="view wrap" id="v-submit" aria-labelledby="h-submit">
+<div class="banner" style="background-image:url(b-submit.jpg)" role="img" aria-label="A stallholder chatting with a customer"></div>
+<div class="vh"><div><h2 id="h-submit">Add an event</h2><p>Running a market, gig or festival? Send it in. Stage Presence checks every listing before it goes live.</p></div></div>
+<form name="add-event" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="title"><input name="type"><input name="rep"><input name="start"><input name="end"><input name="time"><input name="price"><input name="venue"><input name="area"><input name="city"><input name="prov"><input name="link"><input name="desc"><input name="fam"><input name="contact"><input name="email"><input name="bot-field"><input type="file" name="picture"></form>
+<form name="newsletter" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="email"><input name="bot-field"></form>
+<form id="sub" novalidate>
+<label class="full">Event name<input id="s-title" required maxlength="120"></label>
+<label>Type<select id="s-type"><option value="market">Market</option><option value="thrift">Thrift</option><option value="music">Live music</option><option value="dance">Dance competition</option><option value="festival">Festival</option><option value="food">Food</option><option value="family">Family day</option></select></label>
+<label>Repeats<select id="s-rep"><option value="once">Once-off</option><option value="weekly">Every week</option><option value="monthly">Every month</option></select></label>
+<label>Start date<input id="s-start" type="date" required></label>
+<label>End date (optional)<input id="s-end" type="date"></label>
+<label>Times<input id="s-time" placeholder="e.g. 9am–3pm" maxlength="80"></label>
+<label>Entry<input id="s-price" placeholder="Free, R50, tickets on Quicket…" maxlength="80"></label>
+<label>Venue and address<input id="s-venue" required maxlength="160"></label>
+<label>Suburb / area<input id="s-area" maxlength="80"></label>
+<label>City or town<input id="s-city" required maxlength="80"></label>
+<label>Province (South Africa only)<select id="s-prov"></select></label>
+<label class="full">Link to a post, page or tickets<small>Instagram, Facebook, Quicket…</small><input id="s-link" type="url" placeholder="https://" maxlength="300"></label>
+<label class="full">Short description<textarea id="s-desc" rows="4" maxlength="1500"></textarea></label>
+<label class="full">Picture (poster or photo, optional)<input type="file" id="s-pic" accept="image/*"><small>JPG or PNG. We shrink it before sending.</small><img id="s-prev" class="s-prev" alt="" hidden></label>
+<label class="chk full"><input type="checkbox" id="s-fam"> Family-friendly</label>
+<label>Your name or business<input id="s-contact" maxlength="160" placeholder="Name · @instagram or number"></label>
+<label>Email address<input id="s-email" type="email" required maxlength="160" autocomplete="email" placeholder="you@example.com"><small>Only Stage Presence sees this. We use it if we have a question about your listing.</small></label>
+<button type="submit">Send for review</button>
+</form>
+<div id="s-out"></div>
+</section>
+
+<section class="view wrap" id="v-review" aria-labelledby="h-review">
+<div class="vh"><div><h2 id="h-review">Review submissions</h2><p>Only you see this. Approved events show on the site straight away for signed-in viewers, and get added to the public listings at the next weekly update.</p></div></div>
+<div id="rlist" class="list"></div>
+</section>
+</main>
+<style>
+.reels{display:flex;gap:16px;margin-bottom:20px;overflow-x:auto;scroll-snap-type:x mandatory}
+.reel{margin:0;flex:0 0 clamp(200px,22vw,280px);scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:9/16;background:var(--navy)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel figcaption{position:absolute;left:10px;bottom:10px;background:rgba(11,22,64,.85);color:#fff;font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px}
+.reel-note{flex:1 1 320px;min-width:280px;background:var(--navy);color:#fff;border-radius:18px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.reel-note h3{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,3.2vw,44px);line-height:1.05;color:#fff}
+.gal .reel-note p{margin:0;color:#C9D2EA;font-size:16px;line-height:1.5}
+.gal .reel-note .rn-eyebrow{color:var(--ye);font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.rn-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.rn-btns a{text-decoration:none;font-weight:800;border-radius:999px;padding:11px 18px;font-size:15px}
+.rn-a{background:var(--ye);color:var(--navy)}.rn-b{border:2px solid #fff;color:#fff}
+@media(max-width:720px){.reels{flex-wrap:wrap;overflow:visible}.reel{flex-basis:calc(50% - 8px)}.reel-note{flex-basis:100%}}
+.gal{border-top:1px solid var(--line);padding-block:clamp(40px,5vw,64px)}
+.gal h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:8px}
+.gal p{margin:0 0 24px;color:var(--mute)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,24%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;scroll-snap-align:start;display:block}
+@media(max-width:600px){.strip{grid-auto-columns:70%}}
+</style>
+<style>
+.yt{border-top:1px solid var(--line);padding-block:clamp(40px,5vw,64px)}
+.yt .vh{margin-bottom:20px}
+.yt h2{font-size:clamp(28px,3.6vw,40px)}
+.yt-go{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:12px 20px;min-height:48px}
+.yt-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.yt-tile{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .15s}
+.yt-tile:hover,.yt-tile:focus-visible{transform:translateY(-3px);border-color:var(--or)}
+.yt-art{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0B1640 0 55%,#F07A1F 55% 78%,#F5C33B 78%);display:grid;place-items:center}
+.yt-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.yt-art img~.yt-dur{display:none}.yt-art img~.yt-play{position:relative}
+.yt-play{width:64px;height:64px;border-radius:50%;background:#fff;color:#0B1640;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.yt-tile:hover .yt-play{background:var(--ye)}
+.yt-dur{position:absolute;right:12px;bottom:10px;background:rgba(11,22,64,.85);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px}
+.yt-txt{display:flex;flex-direction:column;gap:2px;padding:14px 16px 16px}
+.yt-txt b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;line-height:1.1}
+.yt-txt span{color:var(--mute);font-size:15px}
+.yt-list iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;display:block;background:var(--navy)}
+</style>
+<section class="gal" aria-labelledby="h-gal"><div class="wrap">
+<h2 id="h-gal">Out at the markets</h2>
+<p>Moments from the markets and events Stage Presence has been to.</p>
+<div class="reels">
+<figure class="reel"><video src="reel-18.mp4" poster="reel-18.jpg" muted loop playsinline preload="none" aria-label="Short video: a girl shooting hoops at a street basketball hoop while others watch"></video><figcaption>Street games</figcaption></figure>
+<figure class="reel"><video src="reel-19.mp4" poster="reel-19.jpg" muted loop playsinline preload="none" aria-label="Short video: friends at an outdoor festival with a lit stage behind them"></video><figcaption>Festival nights</figcaption></figure>
+<div class="reel-note"><p class="rn-eyebrow">Filmed by Stage Presence</p><h3>We’re out at the markets every weekend</h3><p>Street games, thrift rails, live stages and the people who make them happen. Want us at your market or event?</p><div class="rn-btns"><a href="#markets" class="rn-a">This week’s markets</a><a href="#submit" class="rn-b">Add your event</a></div></div>
+</div>
+<div class="strip">
+<img src="g1.jpg" alt="Shoppers looking through a thrift clothing rail" loading="lazy">
+<img src="g2.jpg" alt="Jewellery laid out on a market table" loading="lazy">
+<img src="g3.jpg" alt="Friends in pink at an outdoor event" loading="lazy">
+<img src="g4.jpg" alt="Crowds around a market gazebo" loading="lazy">
+<img src="g5.jpg" alt="A child drawing with chalk on the street" loading="lazy">
+<img src="g6.jpg" alt="Tables and umbrellas at a market under the trees" loading="lazy">
+<img src="g7.jpg" alt="A busy community Christmas market" loading="lazy">
+<img src="g8.jpg" alt="A stallholder at a clothing stall" loading="lazy">
+<img src="g9.jpg" alt="A giant inflatable Father Christmas at a festive market" loading="lazy">
+<img src="g10.jpg" alt="Mountains and vineyards in the Winelands" loading="lazy">
+</div></div></section>
+<script>(()=>{const vs=document.querySelectorAll(".reel video");const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(rm||!("IntersectionObserver" in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.4});vs.forEach(v=>io.observe(v))})()</script>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:32px 48px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer img{height:30px}
+</style>
+<div class="pop" id="pop" hidden><div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="pop-h">
+<button type="button" class="pop-x" id="pop-x" aria-label="Close">&times;</button>
+<p class="pop-k">Free · every week</p><h2 id="pop-h">Never miss a market</h2>
+<p class="pop-p">The best markets and gigs near you, in your inbox every week.</p>
+<form id="pop-f" novalidate><label class="sr" for="pop-e">Email address</label><input id="pop-e" type="email" autocomplete="email" maxlength="160" placeholder="Your email address" required><button type="submit">Sign me up</button></form>
+<p class="pop-s" id="pop-s" role="status"></p><p class="pop-fine">No spam. Unsubscribe any time.</p></div></div>
+<footer><div class="wrap"><img src="logo.svg" alt="Stage Presence"><button type="button" class="ft-join" id="ft-join">Get the weekly list by email</button><p style="margin:0;max-width:40em">Listings are gathered from organisers' pages, ticket sites and local guides, and checked on the date shown at the top. Events change, so always confirm with the organiser before you go.</p></div></footer>
+
+<script>
+{
+const TYPES={market:"Market",thrift:"Thrift",music:"Live music",dance:"Dance",festival:"Festival",food:"Food",family:"Family day"};
+const PROVS=["Eastern Cape","Free State","Gauteng","KwaZulu-Natal","Limpopo","Mpumalanga","North West","Northern Cape","Western Cape"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICO={Instagram:'<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>',Facebook:'<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-1.56 19.88v-7H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v7A10 10 0 0 0 12 2z"/></svg>',WhatsApp:'<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 20.5l1.4-4.1A8.5 8.5 0 1 1 8 19.2z"/><path d="M9 8.6c.2 3.4 3 6.2 6.4 6.4l1.1-1.6-2-1-.9.9a5 5 0 0 1-2.3-2.3l.9-.9-1-2z" fill="currentColor" stroke="none"/></svg>',Website:'<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>'};
+const ico=n=>ICO[n]||"";
+const PIN='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="flex:none;margin-right:6px"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const pf=n=>n==="Instagram"?"ig":n==="Facebook"?"fb":"web";
+const srcName=u=>/instagram\.com/i.test(u||"")?"Instagram":/(facebook|fb)\.com/i.test(u||"")?"Facebook":"Website";
+const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=new Date();today.setHours(0,0,0,0);
+let UNTIL=pd("2028-02-29");
+let base=[],extra=[],ALL=[];
+const HOL={"2026-12-25":"Christmas Day","2026-12-26":"Day of Goodwill","2027-01-01":"New Year's Day","2027-03-22":"Human Rights Day (observed)","2027-03-26":"Good Friday","2027-03-29":"Family Day","2027-04-27":"Freedom Day","2027-05-01":"Workers' Day","2027-06-16":"Youth Day","2027-08-09":"National Women's Day","2027-09-24":"Heritage Day","2027-12-16":"Day of Reconciliation","2027-12-25":"Christmas Day","2027-12-27":"Day of Goodwill (observed)","2028-01-01":"New Year's Day"};
+const st={q:"",prov:"Western Cape",city:"Cape Town",when:"week",fam:false,types:new Set(),shown:40};
+
+function nthMatch(d,rep){
+  const ns=[].concat(rep.nth);
+  if(d.getDay()!==rep.day)return false;
+  const n=Math.floor((d.getDate()-1)/7)+1,last=add(d,7).getMonth()!==d.getMonth();
+  return ns.some(k=>k===-1?last:k===n);
+}
+function occurs(e,d){
+  const r=e.repeat;
+  if(r){
+    if(r.months&&!r.months.includes(d.getMonth()+1))return false;
+    if(r.from&&d<pd(r.from))return false;
+    if(r.until&&d>pd(r.until))return false;
+    if(r.freq==="weekly")return r.days.includes(d.getDay());
+    if(r.freq==="monthly")return nthMatch(d,r);
+    return false;
+  }
+  if(!e.start)return false;
+  const s=pd(e.start),en=e.end?pd(e.end):s;
+  return d>=s&&d<=en;
+}
+function range(){
+  const w=st.when;let a=today,b;
+  if(w==="weekend"){const dow=today.getDay();if(dow===0)b=today;else if(dow>=5)b=add(today,7-dow);else{a=add(today,5-dow);b=add(a,2)}}
+  else if(w==="week")b=add(today,6);
+  else if(w==="month")b=add(today,29);
+  else if(w==="all")b=UNTIL;
+  else{const [y,m]=w.split("-").map(Number);a=new Date(y,m-1,1);if(a<today)a=today;b=new Date(y,m,0);}
+  if(b>UNTIL)b=UNTIL;return [a,b];
+}
+function match(e){
+  if(st.prov&&e.province!==st.prov)return false;
+  if(st.city&&e.city!==st.city)return false;
+  if(st.fam&&!e.family)return false;
+  if(st.types.size&&!st.types.has(e.type))return false;
+  if(st.q){const h=[e.title,e.venue,e.area,e.city,e.desc,e.province].join(" ").toLowerCase();if(!st.q.toLowerCase().split(/\s+/).every(w=>h.includes(w)))return false;}
+  return true;
+}
+function tagHtml(e){
+  let t=`<span class="tag t-${esc(e.type)}">${esc(TYPES[e.type]||e.type)}</span>`;
+  if(e.family)t+=`<span class="tag fam">Family</span>`;
+  if(e.status==="check")t+=`<span class="tag warn">Check details</span>`;
+  if(e.status==="tbc"||e.status==="expected")t+=`<span class="tag warn">Dates TBC</span>`;
+  if(e.status==="new")t+=`<span class="tag warn">Just approved</span>`;
+  return t;
+}
+function card(e,d){
+  const when=d?`${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`:"";
+  const msg=`${e.title}\n${when?when+" · ":""}${e.time||""}\n${e.venue}, ${e.city}${e.source?"\n"+e.source:""}\n(found on Stage Presence)`;
+  const src=/^https:\/\//.test(e.source||"")?`<a class="${pf(srcName(e.source))}" href="${esc(e.source)}" target="_blank" rel="noopener">${ico(srcName(e.source))}${srcName(e.source)}</a>`:"";
+  return `<article class="card">${picOk(e.img)?`<img class="pic" src="${esc(e.img)}" alt="" loading="lazy">`:""}<div class="tags">${tagHtml(e)}</div><h3>${esc(e.title)}</h3>
+<p class="meta"><b>${esc(e.time||"")}</b></p>
+<p class="meta">${esc(e.venue)}${e.area&&e.area!==e.city&&!e.venue.includes(e.area)?" · "+esc(e.area):""}${e.venue.includes(e.city)?"":" · "+esc(e.city)}</p>
+${e.price?`<p class="meta">${esc(e.price)}</p>`:""}${e.desc?`<p class="meta">${esc(e.desc)}</p>`:""}
+<div class="acts">${/^https:\/\/www\.(instagram|facebook)\.com\//.test(e.ig||"")&&e.ig!==e.source?`<a class="${pf(srcName(e.ig))}" href="${esc(e.ig)}" target="_blank" rel="noopener">${ico(srcName(e.ig))}${srcName(e.ig)}</a>`:""}${src}${String(e.id).startsWith("sub-")?`<a class="web" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue+", "+(e.area&&e.area!==e.city?e.area+", ":"")+e.city+", "+e.province+", South Africa")}" target="_blank" rel="noopener">${PIN}Directions</a>`:""}<a class="wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ico("WhatsApp")}Share on WhatsApp</a></div></article>`;
+}
+function nextOn(e){if(e.repeat){for(let i=0;i<120;i++){const d=new Date(today);d.setDate(d.getDate()+i);if(occurs(e,d))return d}return null}
+  if(!e.start)return null;const a=pd(e.start),b=e.end?pd(e.end):a;return b<today?null:(a<today?today:a)}
+function renderCommunity(){
+  const list=ALL.filter(e=>String(e.id).startsWith("sub-")).map(e=>[e,nextOn(e)]).filter(x=>x[1]).sort((a,b)=>a[1]-b[1]).slice(0,12);
+  $("comm").hidden=!list.length;if(!list.length)return;
+  $("comm-list").innerHTML=list.map(([e,d])=>{const src=/^https:\/\//.test(e.source||"")?`<a class="${pf(srcName(e.source))}" href="${esc(e.source)}" target="_blank" rel="noopener">${ico(srcName(e.source))}${srcName(e.source)}</a>`:"";
+    return `<article class="ccard"><div class="cimg"><span class="cdate">${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}</span>${picOk(e.img)?`<img src="${esc(e.img)}" alt="" loading="lazy" onerror="this.remove()">`:""}</div>
+<div class="ctxt"><div class="tags">${tagHtml(e)}</div><h3>${esc(e.title)}</h3><p>${esc(e.venue)} · ${esc(e.city)}</p>${e.time?`<p>${esc(e.time)}</p>`:""}<div class="acts">${src}</div></div></article>`}).join("");
+}
+function renderAgenda(){
+  syncBar();const [a,b]=range();const evs=ALL.filter(e=>e.status!=="expected"&&match(e));
+  const days=[];let total=0;
+  const seen=new Set();for(let d=new Date(a);d<=b;d=add(d,1)){const hit=evs.filter(e=>occurs(e,d)&&!(e.repeat&&seen.has(e.id)));hit.forEach(e=>{if(e.repeat)seen.add(e.id)});if(hit.length){days.push([new Date(d),hit]);total+=hit.length;}}
+  let html="",n=0;
+  for(const [d,hit] of days){if(n>=st.shown)break;
+    hit.sort((x,y)=>(x.repeat?1:0)-(y.repeat?1:0)||x.title.localeCompare(y.title));
+    const lbl=ds(d)===ds(today)?"Today":ds(d)===ds(add(today,1))?"Tomorrow":`${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`;
+    html+=`<div class="day"><b>${lbl}</b><span>${d.getDate()} ${MONL[d.getMonth()]} ${d.getFullYear()} · ${hit.length} on${HOL[ds(d)]?` · <em class="hol">${HOL[ds(d)]}: markets may close or change hours</em>`:""}</span></div><div class="list">${hit.map(e=>card(e,d)).join("")}</div>`;
+    n+=hit.length;}
+  $("agenda").innerHTML=html||`<div class="empty">Nothing matches yet. Try a wider date range or another province, or <a href="#submit">add an event</a>.</div>`;
+  $("count").textContent=total?`${total} listing${total>1?"s":""} across ${days.length} day${days.length>1?"s":""}, ${a.getDate()} ${MON[a.getMonth()]} to ${b.getDate()} ${MON[b.getMonth()]} ${b.getFullYear()}`:"";
+  $("more").hidden=n>=total;
+}
+function renderMarkets(){
+  const p=$("m-prov").value;const ms=ALL.filter(e=>e.repeat&&(!p||e.province===p));
+  const by={};ms.forEach(e=>(by[e.city]=by[e.city]||[]).push(e));
+  $("mlist").innerHTML=Object.keys(by).sort().map(c=>`<div class="day"><b>${esc(c)}</b><span>${esc(by[c][0].province)} · ${by[c].length} market${by[c].length>1?"s":""}</span></div><div class="list">${by[c].sort((x,y)=>x.title.localeCompare(y.title)).map(e=>card(e)).join("")}</div>`).join("")||`<div class="empty">No markets listed here yet. <a href="#submit">Add one</a>.</div>`;
+}
+function renderBig(){
+  const ev=ALL.filter(e=>!e.repeat&&(e.type==="festival"||e.type==="music"||e.type==="dance"));
+  const by={};
+  ev.forEach(e=>{const k=(e.month||e.start||"").slice(0,7);if(!k)return;const end=e.end||e.start;if(end&&pd(end)<today)return;(by[k]=by[k]||[]).push(e)});
+  $("tl").innerHTML=Object.keys(by).sort().filter(k=>k<="2028-02").map(k=>{const [y,m]=k.split("-").map(Number);
+    const items=by[k].sort((x,y)=>(x.start||"9").localeCompare(y.start||"9"));
+    return `<div class="mo"><b>${MONL[m-1]} ${y}</b><ul>${items.map(e=>{const d=e.start?pd(e.start):null,de=e.end?pd(e.end):null;
+      const dt=e.status==="expected"?"Dates TBC":d?`${d.getDate()} ${MON[d.getMonth()]}${de&&e.end!==e.start?"–"+de.getDate()+" "+MON[de.getMonth()]:""}`:"";
+      const link=(/^https:\/\//.test(e.source||"")?` · <a href="${esc(e.source)}" target="_blank" rel="noopener">${ico(srcName(e.source))} ${srcName(e.source)}</a>`:"")+(/^https:\/\/www\.(instagram|facebook)\.com\//.test(e.ig||"")&&e.ig!==e.source?` · <a href="${esc(e.ig)}" target="_blank" rel="noopener">${ico(srcName(e.ig))} ${srcName(e.ig)}</a>`:"");
+      return `<li><span class="tag t-${esc(e.type)}">${esc(dt)}</span><strong>${esc(e.title)}</strong><em>${esc(e.city)}, ${esc(e.province)}${e.status==="expected"?" · usually around this month":""}${link}</em></li>`}).join("")}</ul></div>`}).join("");
+}
+function fillFilters(){
+  const provs=[...new Set(ALL.map(e=>e.province))].sort();
+  $("f-prov").innerHTML=`<option value="">All provinces</option>`+provs.map(p=>`<option>${esc(p)}</option>`).join("");
+  $("m-prov").innerHTML=$("f-prov").innerHTML;$("f-prov").value=st.prov;renderCityBar();
+  $("s-prov").innerHTML=PROVS.map(p=>`<option${p==="Western Cape"?" selected":""}>${p}</option>`).join("");
+  fillCities();
+  const w=[["weekend","This weekend"],["week","Next 7 days"],["month","Next 30 days"],["all","Everything to Feb 2028"]];
+  for(let d=new Date(today.getFullYear(),today.getMonth(),1);d<=UNTIL;d=new Date(d.getFullYear(),d.getMonth()+1,1))w.push([`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`,`${MONL[d.getMonth()]} ${d.getFullYear()}`]);
+  $("f-when").innerHTML=w.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");$("f-when").value=st.when;
+  $("f-type").innerHTML=Object.entries(TYPES).map(([k,v])=>`<button type="button" data-t="${k}" aria-pressed="false">${v}</button>`).join("");
+}
+function renderCityBar(){
+  const by={};ALL.filter(e=>e.status!=="expected").forEach(e=>{by[e.city]=by[e.city]||{n:0,p:e.province};by[e.city].n++});
+  const cs=Object.entries(by).sort((a,b)=>b[1].n-a[1].n);
+  $("citybar").innerHTML=`<button type="button" data-city="" data-p="">All cities</button>`+cs.map(([c,v])=>`<button type="button" data-city="${esc(c)}" data-p="${esc(v.p)}">${esc(c)} <small>${v.n}</small></button>`).join("");
+  syncBar();
+}
+function syncBar(){document.querySelectorAll("#citybar button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.city===st.city))}
+function fillCities(){
+  const cs=[...new Set(ALL.filter(e=>!st.prov||e.province===st.prov).map(e=>e.city))].sort();
+  $("f-city").innerHTML=`<option value="">All</option>`+cs.map(c=>`<option>${esc(c)}</option>`).join("");
+  if(!cs.includes(st.city))st.city="";$("f-city").value=st.city;
+}
+const MAPK={K:41.0785892649097,C:0.8746197071393957,L0:16.3,T0:-22};
+const CITY={"Cape Town":[-33.92,18.42],"Stellenbosch":[-33.93,18.86],"Paarl":[-33.73,18.97],"Franschhoek":[-33.91,19.12],"Darling":[-33.38,18.38],"Langebaan":[-33.09,18.03],"Hermanus":[-34.42,19.24],"Helderstroom":[-34.08,19.62],"Tankwa Karoo":[-32.33,19.87],"Oudtshoorn":[-33.59,22.2],"George":[-33.96,22.46],"Knysna":[-34.04,23.05],"Plettenberg Bay":[-34.05,23.37],"Gqeberha":[-33.96,25.6],"Makhanda":[-33.31,26.53],"East London":[-33.02,27.91],"Bloemfontein":[-29.12,26.21],"Kimberley":[-28.74,24.76],"Johannesburg":[-26.2,28.05],"Pretoria":[-25.75,28.19],"Centurion":[-25.86,28.19],"Soweto":[-26.25,27.85],"Rustenburg":[-25.67,27.24],"Mahikeng":[-25.85,25.64],"Polokwane":[-23.9,29.45],"Mbombela":[-25.47,30.97],"Durban":[-29.86,31.02],"Umhlanga":[-29.73,31.08],"Ballito":[-29.54,31.21],"Pietermaritzburg":[-29.6,30.38],"Underberg":[-29.79,29.49]};
+const LBL={"Johannesburg":"l","Underberg":"l","Cape Town":"t","Helderstroom":"b","Darling":"l","Stellenbosch":"r","Paarl":"t","Centurion":"l","Soweto":"l","Umhlanga":"r","Pietermaritzburg":"l"};
+const proj=([la,lo])=>[(lo-MAPK.L0)*MAPK.K*MAPK.C,(MAPK.T0-la)*MAPK.K];
+function goCity(c){const e=ALL.find(x=>x.city===c);if(!e)return;st.prov=e.province;$("f-prov").value=st.prov;fillCities();st.city=c;$("f-city").value=c;st.when="month";$("f-when").value="month";st.shown=40;renderAgenda();location.hash="#explore";}
+function all(){const seen=new Set(base.map(e=>e.id));ALL=base.concat(extra.filter(e=>!seen.has(e.id))).filter(e=>PROVS.includes(e.province));renderAgenda();renderMarkets();renderBig();renderCommunity();}
+function show(){
+  const v=(location.hash||"#explore").slice(1);const ok=["explore","markets","big","submit","review"].includes(v)?v:"explore";
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+ok));
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===ok));
+}
+addEventListener("hashchange",()=>{show();scrollTo({top:document.querySelector(".hero").offsetHeight-10,behavior:"smooth"})});
+show();
+
+$("f-q").addEventListener("input",e=>{st.q=e.target.value.trim();st.shown=40;renderAgenda()});
+$("f-prov").addEventListener("change",e=>{st.prov=e.target.value;fillCities();st.shown=40;renderAgenda()});
+$("f-city").addEventListener("change",e=>{st.city=e.target.value;st.shown=40;renderAgenda()});
+$("f-when").addEventListener("change",e=>{st.when=e.target.value;st.shown=40;renderAgenda()});
+$("f-fam").addEventListener("change",e=>{st.fam=e.target.checked;renderAgenda()});
+$("f-type").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.t;st.types.has(t)?st.types.delete(t):st.types.add(t);b.setAttribute("aria-pressed",st.types.has(t));st.shown=40;renderAgenda()});
+$("citybar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.prov=b.dataset.p;$("f-prov").value=st.prov;fillCities();st.city=b.dataset.city;$("f-city").value=st.city;st.shown=40;renderAgenda()});
+$("more").addEventListener("click",()=>{st.shown+=40;renderAgenda()});
+$("m-prov").addEventListener("change",renderMarkets);
+document.querySelector(".quick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=b.dataset.q;
+  if(q==="weekend"||q==="week"){st.when=q;$("f-when").value=q}
+  if(q==="family"){st.fam=true;$("f-fam").checked=true}
+  if(q==="music"){st.types=new Set(["music","dance","festival"]);document.querySelectorAll("#f-type button").forEach(x=>x.setAttribute("aria-pressed",st.types.has(x.dataset.t)))}
+  st.shown=40;renderAgenda();location.hash="#explore";show();$("v-explore").scrollIntoView({behavior:"smooth"});});
+
+fetch("events.json").then(r=>r.json()).then(j=>{
+  base=(j.events||[]).filter(e=>e.repeat||e.month||!e.start||pd(e.end||e.start)>=today);if(j.until)UNTIL=pd(j.until);
+  const u=j.updated?pd(j.updated):null;
+  $("stamp").textContent=`${base.length} listings · last checked ${u?u.getDate()+" "+MONL[u.getMonth()]+" "+u.getFullYear():""}`;
+  ALL=base.concat(extra).filter(e=>PROVS.includes(e.province));fillFilters();all();
+}).catch(()=>{$("stamp").textContent="Listings couldn't load. Refresh to try again.";});
+
+/* ---------- submissions ---------- */
+let db=null,canReview=false;
+const fields=["title","type","rep","start","end","time","price","venue","area","city","prov","link","desc","contact","email"];
+let picData="";
+$("s-pic").addEventListener("change",()=>{const f=$("s-pic").files[0];picData="";$("s-prev").hidden=true;if(!f||!/^image\//.test(f.type))return;
+  const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext("2d").drawImage(im,0,0,c.width,c.height);let q=.78;picData=c.toDataURL("image/jpeg",q);while(picData.length>280000&&q>.4){q-=.1;picData=c.toDataURL("image/jpeg",q)}
+    $("s-prev").src=picData;$("s-prev").hidden=false;URL.revokeObjectURL(u)};im.src=u});
+const picOk=v=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v||"")||/^https:\/\//.test(v||"")||/^pics\/[A-Za-z0-9_-]+\.jpg$/.test(v||"");
+function clearPic(){picData="";$("s-prev").hidden=true;$("s-prev").removeAttribute("src")}
+const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v||"");
+(()=>{const pop=$("pop"),K="sp-pop";let last=null;
+  const seen=()=>{try{return localStorage.getItem(K)}catch(e){return null}},mark=v=>{try{localStorage.setItem(K,v)}catch(e){}};
+  const open=()=>{if(!pop.hidden)return;last=document.activeElement;pop.hidden=false;$("pop-s").textContent="";setTimeout(()=>$("pop-e").focus(),30)};
+  const close=()=>{pop.hidden=true;if(!seen())mark("closed");last&&last.focus&&last.focus()};
+  $("pop-x").onclick=close;pop.addEventListener("click",e=>{if(e.target===pop)close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden)close()});
+  $("ft-join").onclick=open;
+  const auto=()=>{if(!seen())open()};
+  if(!seen()){let t=setTimeout(auto,15000);addEventListener("scroll",function f(){if(scrollY>innerHeight*1.2){clearTimeout(t);removeEventListener("scroll",f);auto()}},{passive:true})}
+  $("pop-f").addEventListener("submit",async ev=>{ev.preventDefault();const em=$("pop-e").value.trim(),s=$("pop-s");
+    if(!okMail(em)){s.textContent="Please check your email address.";return}
+    s.textContent="Sending…";let ok=false;
+    try{if(db){const u=await window.claude.use("user"),id=u&&await u.id();if(id){await db.doc("subscribers/"+id).set({email:em,joined:new Date().toISOString()});ok=true}}
+      else if(!/claude/.test(location.hostname)){const fd=new FormData();fd.append("form-name","newsletter");fd.append("email",em);ok=(await fetch("/",{method:"POST",body:fd})).ok}}catch(e){}
+    if(ok){mark("joined");s.textContent="You're in! Look out for the weekly list.";$("pop-f").reset();setTimeout(()=>{pop.hidden=true},2200)}
+    else s.textContent="We couldn't sign you up just now. Please try again later."});
+})();
+function readForm(){const o={};fields.forEach(f=>o[f]=$("s-"+f).value.trim());o.fam=$("s-fam").checked;return o}
+function fallback(o,why){
+  const txt=`Event: ${o.title}\nType: ${TYPES[o.type]}\nWhen: ${o.start}${o.end?" to "+o.end:""} (${o.rep})${o.time?" · "+o.time:""}\nWhere: ${o.venue}, ${o.area?o.area+", ":""}${o.city}, ${o.prov}\nEntry: ${o.price||"-"}\nFamily-friendly: ${o.fam?"yes":"no"}\nLink: ${o.link||"-"}\n${o.desc}\nFrom: ${o.contact}\nEmail: ${o.email}`;
+  $("s-out").innerHTML=`<div class="note"><p style="margin-top:0"><b>${esc(why)}</b> Copy these details and send them to Stage Presence on Instagram or WhatsApp.</p><pre id="s-txt"></pre><button type="button" id="s-copy">Copy details</button> <span id="s-cok" class="stamp"></span></div>`;
+  $("s-txt").textContent=txt;
+  $("s-copy").onclick=()=>navigator.clipboard.writeText(txt).then(()=>$("s-cok").textContent="Copied").catch(()=>$("s-cok").textContent="Select the text above and copy it");
+}
+$("sub").addEventListener("submit",async ev=>{
+  ev.preventDefault();const o=readForm();
+  if(!o.title||!o.start||!o.venue||!o.city||!o.email){$("s-out").innerHTML=`<div class="note">Please fill in the event name, start date, venue, city and your email.</div>`;return}
+  if(!okMail(o.email)){$("s-out").innerHTML=`<div class="note">That email address doesn't look right.</div>`;return}
+  if(o.link&&!/^https:\/\//.test(o.link)){$("s-out").innerHTML=`<div class="note">The link needs to start with https://</div>`;return}
+  if(!db&&!/claude/.test(location.hostname)){
+    try{const fd=new FormData();Object.entries({"form-name":"add-event",...o,fam:o.fam?"yes":"no"}).forEach(([k,v])=>fd.append(k,v));
+      if(picData){const b=await (await fetch(picData)).blob();fd.append("picture",b,"picture.jpg")}
+      const r=await fetch("/",{method:"POST",body:fd});
+      if(r.ok){$("s-out").innerHTML=`<div class="note"><b>Thanks, it's in.</b> Stage Presence will check it and add it to the listings.</div>`;$("sub").reset();clearPic();return}}catch(e){}
+    fallback(o,"We couldn't send it from here.");return}
+  if(!db){fallback(o,"Online sending isn't available for your account here.");return}
+  try{
+    await db.collection("submissions").add({...o,...(picData?{img:picData}:{}),sent:new Date().toISOString(),state:"pending"});
+    $("s-out").innerHTML=`<div class="note"><b>Thanks, it's in.</b> Stage Presence will check it and add it to the listings.</div>`;$("sub").reset();clearPic();
+  }catch(e){fallback(o,"We couldn't send it from here.")}
+});
+
+function toEvent(id,o){
+  const e={...(picOk(o.img)?{img:o.img}:/^https:\/\//.test(o.picUrl||"")?{img:o.picUrl}:{}),id:"sub-"+id,title:o.title,type:o.type,province:o.prov,city:o.city,area:o.area||o.city,venue:o.venue,time:o.time||"",price:o.price||"",desc:o.desc||"",source:/^https:\/\//.test(o.link||"")?o.link:"",ig:/^https:\/\/www\.instagram\.com\//.test(o.link||"")?o.link:"",family:!!o.fam,status:"new"};
+  if(o.rep==="weekly")e.repeat={freq:"weekly",days:[pd(o.start).getDay()],from:o.start};
+  else if(o.rep==="monthly"){const d=pd(o.start);e.repeat={freq:"monthly",nth:Math.floor((d.getDate()-1)/7)+1,day:d.getDay(),from:o.start}}
+  else{e.start=o.start;if(o.end)e.end=o.end}
+  return e;
+}
+function renderReview(docs){
+  const pend=docs.filter(d=>(d.data()||{}).state==="pending");
+  $("rev-n").textContent=pend.length?`(${pend.length})`:"";
+  $("rlist").innerHTML=pend.map(d=>{const o=d.data();return `<article class="card">${picOk(o.img)?`<img class="pic" src="${esc(o.img)}" alt="">`:""}<div class="tags"><span class="tag t-${esc(o.type)}">${esc(TYPES[o.type]||o.type)}</span><span class="tag fam">${esc(o.rep)}</span></div><h3>${esc(o.title)}</h3>${o.flag?`<p class="meta" style="color:#B8520A"><b>Check this one: ${esc(o.flag)}</b></p>`:""}
+<p class="meta"><b>${esc(o.start)}${o.end?" to "+esc(o.end):""}</b> ${esc(o.time)}</p><p class="meta">${esc(o.venue)} · ${esc(o.area)} · ${esc(o.city)}, ${esc(o.prov)}</p>
+<p class="meta">${esc(o.price)}</p><p class="meta">${esc(o.desc)}</p><p class="meta">From: ${esc(o.contact)}</p>${o.email?`<p class="meta">Email: <a href="mailto:${esc(o.email)}">${esc(o.email)}</a></p>`:""}
+${/^https:\/\//.test(o.link||"")?`<p class="meta"><a href="${esc(o.link)}" target="_blank" rel="noopener">Open their link</a></p>`:""}${/^https:\/\//.test(o.picUrl||"")?`<p class="meta"><a href="${esc(o.picUrl)}" target="_blank" rel="noopener">Open their picture</a></p>`:""}
+<div class="acts"><a href="#review" class="src" data-ok="${esc(d.id)}">Approve</a><a href="#review" class="wa" data-no="${esc(d.id)}">Reject</a></div></article>`}).join("")||`<div class="empty">No submissions waiting.</div>`;
+}
+$("rlist").addEventListener("click",async e=>{
+  const a=e.target.closest("a[data-ok],a[data-no]");if(!a)return;e.preventDefault();
+  const id=a.dataset.ok||a.dataset.no;a.textContent="Saving…";
+  try{
+    const ref=db.doc("submissions/"+id);const snap=await ref.get();if(!snap.exists)return;
+    if(a.dataset.ok){await db.doc("approved/"+id).set({...toEvent(id,snap.data()),approvedAt:new Date().toISOString()});await ref.update({state:"approved"})}
+    else await ref.update({state:"rejected"});
+  }catch(err){a.textContent="Couldn't save, try again"}
+});
+
+(async()=>{
+  try{db=await window.claude?.use?.("db")}catch(e){db=null}
+  if(!db)return;
+  db.collection("approved").onSnapshot(s=>{extra=s.docs.map(d=>d.data()).filter(Boolean);if(base.length)all()},()=>{});
+  try{const u=await window.claude.use("user");canReview=!!(u&&await u.canEdit())}catch(e){}
+  if(canReview){$("nav-review").classList.add("show");db.collection("submissions").onSnapshot(s=>renderReview(s.docs),()=>{})}
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
